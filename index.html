@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joe San · Product Management & Brand Design | Punctum</title>
 <meta name="description" content="Joe San — Passionate Product Manager skilled in shaping ideas into user-centric solutions. Munich, Germany.">
-<meta property="og:title" content="Joe San · Product Management & Brand Design | Punctum">
+<meta property="og:title" content="Joe San · Product Management & Brand Design">
 <meta property="og:site_name" content="Punctum">
 <meta property="og:description" content="Passionate Product Manager skilled in shaping ideas into user-centric solutions.">
 <meta property="og:type" content="website">
@@ -183,7 +183,7 @@
   .profile-grid{display:grid;grid-template-columns:270px 1fr 150px;gap:16px;padding:16px 32px 40px;align-items:start}
   .col-left{display:flex;flex-direction:column;gap:16px;grid-row:span 4}
   .id-card{text-align:center}
-  .id-card .avatar{width:112px;height:112px;margin:6px auto 14px;box-shadow:0 0 0 5px var(--card),0 0 0 6px var(--line)}
+  .id-card .avatar{width:112px;height:112px;margin:6px auto 14px}
   .id-card h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
   .contacts a[data-copy]{position:relative}
   .contacts a[data-copy] .cp{margin-left:auto;width:15px;height:15px;color:var(--muted);opacity:0;transition:opacity .15s}
@@ -269,7 +269,7 @@
   /* ---------- References view ---------- */
   .ref-grid{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:16px 32px 40px;align-items:start}
   .score-card{text-align:center}
-  .score-card .avatar{width:112px;height:112px;margin:6px auto 14px;box-shadow:0 0 0 5px var(--card),0 0 0 6px var(--line)}
+  .score-card .avatar{width:112px;height:112px;margin:6px auto 14px}
   .score-card h2{font-size:22px;font-weight:600}
   .score-card .tag{font-size:13.5px;color:var(--ink-2);margin-top:4px}
   .big-score{margin:22px auto 4px;font-size:44px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1}
@@ -582,7 +582,7 @@
     /* photo + name and the pitch read as one card */
     .id-card{display:none}
     .headline{text-align:center}
-    .headline .avatar{width:88px;height:88px;margin:6px auto 12px;box-shadow:0 0 0 5px var(--card),0 0 0 6px var(--line)}
+    .headline .avatar{width:112px;height:112px;margin:6px auto 14px}
     .headline .m-name{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
     .headline h2{font-size:16px;font-weight:500;color:var(--ink-2)}
     .headline .actions{justify-content:center}
@@ -1684,10 +1684,18 @@
     function bars(card){
       card.querySelectorAll('.bar i').forEach((b,i)=>b.animate([{width:'0%'},{width:b.style.width}],{duration:900,delay:120+i*70,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
     }
-    const groups=[document.querySelector(R+' .score-card'),document.querySelector(R+' .stats')];
+    // Reviews Ranking: the marker rises from the bottom of the stack to its place, then its label fades in
+    function rank(box){
+      const st=box.querySelector('.stack'), mk=st.querySelector('.marker'), lb=st.querySelector('.top');
+      const dy=st.clientHeight-mk.offsetTop-mk.offsetHeight;
+      mk.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:1100,delay:150,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+      lb.animate([{opacity:0},{opacity:1}],{duration:300,delay:1050,fill:'backwards'});
+    }
+    const groups=[document.querySelector(R+' .score-card'),document.querySelector(R+' .stats'),document.querySelector('.panel .ranking')];
     const io=('IntersectionObserver' in window)&&new IntersectionObserver(es=>es.forEach(e=>{
       if(!e.isIntersecting) return; io.unobserve(e.target);
       if(e.target.matches('.score-card')) bars(e.target);
+      if(e.target.matches('.ranking')) rank(e.target);
       counters.filter(c=>e.target.contains(c.el)).forEach(count);
     }),{threshold:.35});
     window.animateRefs=function(){ if(calm.matches||!io) return; groups.forEach(g=>{ io.unobserve(g); io.observe(g); }); };
