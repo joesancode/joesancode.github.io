@@ -549,8 +549,6 @@
     .nav-btn[aria-current="page"]{background:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:600}
     .nav-btn[data-tip]:hover::after{display:none}
     .nav-lbl{display:inline}
-    .nav a[href$=".pdf"]{margin-top:12px;position:relative}
-    .nav a[href$=".pdf"]::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:var(--line)}
     .settings-wrap{width:100%;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
     .sidebar .notifs-head{flex-wrap:wrap;gap:4px 12px}
     .sidebar .settings{position:static;width:auto;border:0;box-shadow:none;background:none;padding:0 6px 6px;animation:none}
@@ -857,8 +855,6 @@
       <a class="nav-btn" href="#inbox" data-view="inbox" data-tip="Cover letter"><svg class="ico"><use href="#i-inbox"/></svg><span class="nav-lbl" aria-hidden="true">Inbox</span><span class="sr-only">Inbox: cover letter</span></a>
       <a class="nav-btn" href="#profile" data-view="profile" data-tip="Profile"><svg class="ico"><use href="#i-user"/></svg><span class="nav-lbl" aria-hidden="true">Profile</span><span class="sr-only">Candidate profile</span></a>
       <a class="nav-btn" href="#references" data-view="references" data-tip="References"><svg class="ico"><use href="#i-chat"/></svg><span class="nav-lbl" aria-hidden="true">References</span><span class="sr-only">References</span></a>
-      <a class="nav-btn" href="assets/Joe_San_CV.pdf" target="_blank" rel="noopener" data-tip="CV as PDF"><svg class="ico"><use href="#i-board"/></svg><span class="nav-lbl" aria-hidden="true">CV as PDF</span><span class="sr-only">Open the CV as a PDF</span></a>
-      <a class="nav-btn" href="https://github.com/joesancode" target="_blank" rel="noopener" data-tip="Projects on GitHub"><svg class="ico"><use href="#i-case"/></svg><span class="nav-lbl" aria-hidden="true">Projects on GitHub</span><span class="sr-only">Projects on GitHub</span></a>
     </nav>
     <div class="settings-wrap">
       <button class="nav-btn settings-btn" id="settings-btn" type="button" data-tip="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings"><svg class="ico"><use href="#i-gear"/></svg><span class="nav-lbl" aria-hidden="true">Settings</span><span class="sr-only">Settings</span></button>
