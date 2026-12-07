@@ -17,7 +17,7 @@
   // ---- App shell, navigation, settings
   ["Candidate Scouting","Captación de candidatos","Ricerca di candidati","Kandidatensuche"],
   ["Inbox","Bandeja de entrada","Posta in arrivo","Posteingang"],
-  ["Profile","Perfil","Profilo","Profil"],
+  ["Career","Trayectoria","Carriera","Werdegang"],
   ["References","Referencias","Referenze","Referenzen"],
   ["Settings","Ajustes","Impostazioni","Einstellungen"],
   ["Menu","Menú","Menu","Menü"],
@@ -104,7 +104,6 @@
   ["Copy phone number","Copiar teléfono","Copia il numero di telefono","Telefonnummer kopieren"],
   ["Hide candidate","Ocultar candidato","Nascondi candidato","Kandidat ausblenden"],
   ["Report candidate","Denunciar candidato","Segnala candidato","Kandidat melden"],
-  ["Candidate profile","Perfil del candidato","Profilo del candidato","Kandidatenprofil"],
   ["Portrait of Joe San","Retrato de Joe San","Ritratto di Joe San","Porträt von Joe San"],
   ["Munich, Germany","Múnich, Alemania","Monaco di Baviera, Germania","München, Deutschland"],
   ["Building products that solve real problems. I earn loyalty through serving people and measure success by what the user gains.","Creo productos que resuelven problemas reales. Me gano la lealtad sirviendo a las personas y mido el éxito por lo que gana el usuario.","Creo prodotti che risolvono problemi reali. Mi guadagno la fedeltà mettendomi al servizio delle persone e misuro il successo da ciò che ottiene l’utente.","Ich baue Produkte, die echte Probleme lösen. Ich gewinne Loyalität, indem ich den Menschen diene, und messe Erfolg daran, was die Nutzer gewinnen."],

@@ -871,7 +871,7 @@
     <button class="icon-btn m-only" id="m-close" type="button" aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button>
     <nav class="nav" aria-label="Sections">
       <a class="nav-btn" href="#inbox" data-view="inbox" data-tip="Cover letter"><svg class="ico"><use href="#i-inbox"/></svg><span class="nav-lbl" aria-hidden="true">Inbox</span><span class="sr-only">Inbox: cover letter</span></a>
-      <a class="nav-btn" href="#profile" data-view="profile" data-tip="Profile"><svg class="ico"><use href="#i-case"/></svg><span class="nav-lbl" aria-hidden="true">Profile</span><span class="sr-only">Candidate profile</span></a>
+      <a class="nav-btn" href="#profile" data-view="profile" data-tip="Career"><svg class="ico"><use href="#i-case"/></svg><span class="nav-lbl" aria-hidden="true">Career</span><span class="sr-only">Career</span></a>
       <a class="nav-btn" href="#references" data-view="references" data-tip="References"><svg class="ico"><use href="#i-chat"/></svg><span class="nav-lbl" aria-hidden="true">References</span><span class="sr-only">References</span></a>
     </nav>
     <div class="settings-wrap">
@@ -923,9 +923,9 @@
     <div class="content">
 
       <!-- ========== PROFILE ========== -->
-      <section class="view" id="view-profile" data-title="Candidate Scouting" aria-label="Profile">
+      <section class="view" id="view-profile" data-title="Candidate Scouting" aria-label="Career">
         <div class="section-head">
-          <h2>Profile</h2>
+          <h2>Career</h2>
           <div class="sh-id" aria-hidden="true"><img src="assets/joe.png" alt="" width="32" height="32"><b>Joe San</b></div>
           <div class="tools">
             <button class="icon-btn bm-btn" id="bm-btn" aria-label="Add to shortlist" aria-pressed="false" type="button"><svg class="ico"><use href="#i-bookmark"/></svg></button>
@@ -1917,13 +1917,13 @@
     // Build the index fresh each time (the inbox can change)
     function index(){
       const out=[], add=(group,view,el,title,sub,text)=>{ const e={group,view,el,title,sub,text:text||''}; out.push(e); return e; };
-      const hl=document.querySelector(P+' .headline'); add('Profile','profile',hl,T(hl.querySelector('h2:not(.m-name)')),i18n.t('Headline'),[...hl.querySelectorAll('p')].map(T).join(' '));
-      $(P+' .contacts li').forEach(li=>add('Profile','profile',li,T(li),i18n.t('Contact')));
+      const hl=document.querySelector(P+' .headline'); add('Career','profile',hl,T(hl.querySelector('h2:not(.m-name)')),i18n.t('Headline'),[...hl.querySelectorAll('p')].map(T).join(' '));
+      $(P+' .contacts li').forEach(li=>add('Career','profile',li,T(li),i18n.t('Contact')));
       $(P+' .job').forEach(j=>add('Experience','profile',j,T(j.querySelector('h3')),[...j.querySelectorAll('.meta span')].map(T).join(' · '),[...j.querySelectorAll('p')].map(T).join(' ')));
-      const ce=document.querySelector(P+' .cert'); add('Profile','profile',ce,i18n.t('AI Product Management'),i18n.t('Certification · Ironhack · ')+T(ce.querySelector('.y')));
-      $(P+' .lang li').forEach(li=>add('Profile','profile',li,T(li.firstChild),i18n.t('Language · ')+T(li.querySelector('em'))));
-      const ed=document.querySelector(P+' .edu'); add('Profile','profile',ed,T(ed.querySelector('h4')),i18n.t('Education · ')+T(ed.querySelector('.label')));
-      $(P+' .interest').forEach(i=>{ const d=interests[i.dataset.int]; add('Profile','profile',i,T(i),i18n.t('Personal interest'),[d.title,d.by,d.text,d.quote].filter(Boolean).join(' ')).open=()=>openInterest(i.dataset.int); });
+      const ce=document.querySelector(P+' .cert'); add('Career','profile',ce,i18n.t('AI Product Management'),i18n.t('Certification · Ironhack · ')+T(ce.querySelector('.y')));
+      $(P+' .lang li').forEach(li=>add('Career','profile',li,T(li.firstChild),i18n.t('Language · ')+T(li.querySelector('em'))));
+      const ed=document.querySelector(P+' .edu'); add('Career','profile',ed,T(ed.querySelector('h4')),i18n.t('Education · ')+T(ed.querySelector('.label')));
+      $(P+' .interest').forEach(i=>{ const d=interests[i.dataset.int]; add('Career','profile',i,T(i),i18n.t('Personal interest'),[d.title,d.by,d.text,d.quote].filter(Boolean).join(' ')).open=()=>openInterest(i.dataset.int); });
       $(PP+' .skills li').forEach(li=>add('Skills','profile',li,T(li.querySelector('b')),T(li.querySelector('.ring'))+' · '+T(li.querySelector('small'))));
       $(PP+' .traits li').forEach(li=>add('Skills','profile',li,T(li),i18n.t('Culture Fit')));
       $(R+' .bars li').forEach(li=>add('References','references',li,T(li.querySelector('div')).replace(/[\d.,]+$/,''),i18n.t('Rating ')+T(li.querySelector('b'))));
