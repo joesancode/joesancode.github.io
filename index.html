@@ -267,7 +267,14 @@
   .match-tag{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#232328;color:#fff;font-size:12px;padding:6px 14px;border-radius:7px}
   .match-tag .ico{width:14px;height:14px;color:#4ade80;stroke-width:2.4}
   .skills{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px}
-  .skills li{display:flex;align-items:center;gap:12px}
+  .skills li{display:block}
+  .sk-go{display:flex;align-items:center;gap:12px;width:calc(100% + 16px);margin:-6px -8px;padding:6px 8px;border-radius:12px;text-align:left;transition:background .15s}
+  .sk-go:hover{background:var(--chip)}
+  .sk-go[aria-pressed="true"]{background:var(--accent-soft)}
+  .sk-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .fit-note{margin-top:22px}
+  .cv-hl{animation:cvhl 2.6s ease;border-radius:4px}
+  @keyframes cvhl{0%,55%{background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
   .skills b{display:block;font-size:13.5px;font-weight:600}
   .skills small{font-size:12px;color:var(--muted)}
   .traits{list-style:none;display:flex;flex-direction:column;gap:14px}
@@ -1000,14 +1007,14 @@
             <article class="job">
               <h3>Senior Product Manager</h3>
               <div class="meta"><span>Cansativa · Medical Cannabis · Marketplace & Distribution</span><span>Frankfurt, Germany (Remote) · 2021 – 2022</span></div>
-              <p>Led product discovery and set the product vision for a patient mobile app under strict medical regulation. Made a tightly regulated purchase simple for patients, doctors and pharmacies.</p>
+              <p><span id="hl-cans-vision">Led product discovery and set the product vision for a patient mobile app under strict medical regulation.</span> <span>Made a tightly regulated purchase simple for patients, doctors and pharmacies.</span></p>
               <p class="tasks"><b>Main tasks:</b> on-site user research, industry research, product vision, UX/UI direction, product lifecycle.</p>
             </article>
             <article class="job">
               <h3>Head of Product & Manufacturing</h3>
               <div class="meta"><span>CKSoul · Wellness & Lifestyle · eCommerce & Retail</span><span>Los Angeles, U.S. (Remote) · 2017 – 2020</span></div>
-              <p>Led production and delivered medical-grade products on time through our online store. Kept the focus on medical users over a larger recreational market, which earned a loyal community and a strong reputation.</p>
-              <p class="tasks"><b>Main tasks:</b> product research and ideation, research collaboration with UCLA, scaling, sales support, partnership negotiations, company-wide briefings.</p>
+              <p><span id="hl-cks-prod">Led production and delivered medical-grade products on time through our online store.</span> <span id="hl-cks-focus">Kept the focus on medical users over a larger recreational market, which earned a loyal community and a strong reputation.</span></p>
+              <p class="tasks" id="hl-cks-tasks"><b>Main tasks:</b> product research and ideation, research collaboration with UCLA, scaling, sales support, partnership negotiations, company-wide briefings.</p>
             </article>
           </div>
 
@@ -1226,18 +1233,19 @@
       </div>
       <div>
         <ul class="skills">
-          <li><div class="ring" style="--p:98"><span>98%</span></div><div><b>Customer-Centric Assessment</b><small>Excellent match</small></div></li>
-          <li><div class="ring" style="--p:94"><span>94%</span></div><div><b>Cross-Functional Collaboration</b><small>Great match</small></div></li>
-          <li><div class="ring" style="--p:92"><span>92%</span></div><div><b>Effective Communication</b><small>Great match</small></div></li>
-          <li><div class="ring" style="--p:91"><span>91%</span></div><div><b>Strategic Product Planning</b><small>Great match</small></div></li>
-          <li><div class="ring" style="--p:89"><span>89%</span></div><div><b>Team & Resource Coordination</b><small>Good match</small></div></li>
+          <li><button type="button" class="sk-go" data-hl="hl-cks-focus" aria-pressed="false"><div class="ring" style="--p:98"><span>98%</span></div><div><b>User-Centered Decisions</b><small>CKSoul</small></div></button></li>
+          <li><button type="button" class="sk-go" data-hl="hl-cks-tasks" aria-pressed="false"><div class="ring" style="--p:94"><span>94%</span></div><div><b>Cross-Functional Collaboration</b><small>CKSoul</small></div></button></li>
+          <li><button type="button" class="sk-go" data-hl="hl-cks-tasks" aria-pressed="false"><div class="ring" style="--p:92"><span>92%</span></div><div><b>Clear Communication</b><small>CKSoul</small></div></button></li>
+          <li><button type="button" class="sk-go" data-hl="hl-cans-vision" aria-pressed="false"><div class="ring" style="--p:91"><span>91%</span></div><div><b>Strategic Product Planning</b><small>Cansativa</small></div></button></li>
+          <li><button type="button" class="sk-go" data-hl="hl-cks-prod" aria-pressed="false"><div class="ring" style="--p:89"><span>89%</span></div><div><b>Team & Resource Coordination</b><small>CKSoul</small></div></button></li>
         </ul>
-        <h3>Culture Compatibility Traits</h3>
+        <h3>Culture Fit</h3>
         <ul class="traits">
-          <li><svg class="ico"><use href="#i-team"/></svg>Driven by values and principles</li>
-          <li><svg class="ico"><use href="#i-heart"/></svg>Passion and pride for own work</li>
-          <li><svg class="ico"><use href="#i-chart"/></svg>Receptive to meaningful challenges</li>
+          <li><svg class="ico"><use href="#i-team"/></svg>Driven by clear principles</li>
+          <li><svg class="ico"><use href="#i-heart"/></svg>Passion for serving people</li>
+          <li><svg class="ico"><use href="#i-chart"/></svg>Measures success by what the user gains</li>
         </ul>
+        <p class="ref-note fit-note">Select a skill to see it on the CV. Scores are illustrative, part of the Punctum concept.</p>
       </div>
     </div>
 
@@ -1917,7 +1925,7 @@
       const ed=document.querySelector(P+' .edu'); add('Profile','profile',ed,T(ed.querySelector('h4')),i18n.t('Education · ')+T(ed.querySelector('.label')));
       $(P+' .interest').forEach(i=>{ const d=interests[i.dataset.int]; add('Profile','profile',i,T(i),i18n.t('Personal interest'),[d.title,d.by,d.text,d.quote].filter(Boolean).join(' ')).open=()=>openInterest(i.dataset.int); });
       $(PP+' .skills li').forEach(li=>add('Skills','profile',li,T(li.querySelector('b')),T(li.querySelector('.ring'))+' · '+T(li.querySelector('small'))));
-      $(PP+' .traits li').forEach(li=>add('Skills','profile',li,T(li),i18n.t('Culture compatibility trait')));
+      $(PP+' .traits li').forEach(li=>add('Skills','profile',li,T(li),i18n.t('Culture Fit')));
       $(R+' .bars li').forEach(li=>add('References','references',li,T(li.querySelector('div')).replace(/[\d.,]+$/,''),i18n.t('Rating ')+T(li.querySelector('b'))));
       $(R+' .stat').forEach(st=>add('References','references',st,T(st.querySelector('.label'))+' '+T(st.querySelector('strong')),T(st.querySelector('small'))));
       $(R+' .recs article').forEach(a=>add('References','references',a,T(a.querySelector('h3')),[T(a.querySelector('.role')),T(a.querySelector('.co')),a.dataset.rel].filter(Boolean).join(' · '),T(a.querySelector('blockquote'))).before=()=>recs.reveal(a));
@@ -1968,6 +1976,20 @@
     }
     function openPop(){ pop.hidden=false; q.setAttribute('aria-expanded','true'); render(); }
     function closePop(){ pop.hidden=true; q.setAttribute('aria-expanded','false'); q.removeAttribute('aria-activedescendant'); topbar.classList.remove('q-open'); }
+    /* Fit Score skills: highlight the CV line that backs each one */
+    (function(){
+      const btns=[...document.querySelectorAll('.sk-go')]; let tm=null, cur=null;
+      function clear(){ btns.forEach(b=>b.setAttribute('aria-pressed','false')); if(cur) cur.classList.remove('cv-hl'); cur=null; clearTimeout(tm); }
+      btns.forEach(b=>b.addEventListener('click',()=>{
+        const on=b.getAttribute('aria-pressed')==='true'; clear(); if(on) return;
+        const el=document.getElementById(b.dataset.hl); if(!el) return;
+        b.setAttribute('aria-pressed','true');
+        const go=()=>{ cur=el; void el.offsetWidth; el.classList.add('cv-hl');
+          el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+          tm=setTimeout(clear,2600); };
+        if(document.documentElement.classList.contains('m-ctx')){ document.getElementById('ctx-close').click(); setTimeout(go,280); } else go();
+      }));
+    })();
     function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
     function go(e){
       closePop(); q.blur();
