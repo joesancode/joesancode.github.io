@@ -60,6 +60,7 @@ def extract():
         "edu": {"name": text(edu.h4), "where": text(edu.select_one(".label"))},
         "langs": [f'{li.contents[0].strip()} ({text(li.em)})' for li in pf.select(".lang li")],
         "interests": [text(b) for b in pf.select(".interest")],
+        "skills": [(text(r.select_one(".sk-k")), [text(li) for li in r.select(".sk-chips li")]) for r in pf.select(".skills-card .sk-row")],
     }
 
 
@@ -93,6 +94,7 @@ def build_html(d):
 <div class="contact">{" | ".join(e(c) for c in d["contacts"])}</div>
 <h2>SUMMARY</h2><p>{e(d["summary"])}</p>
 <h2>EXPERIENCE</h2>{jobs}
+<h2>SKILLS</h2>{"".join(f'<p><b>{e(k)}:</b> {", ".join(e(t) for t in v)}</p>' for k, v in d["skills"])}
 <h2>CERTIFICATION</h2><p>{e(d["cert"]["name"])}, {e(d["cert"]["by"])} | {e(d["cert"]["year"])}</p>
 <h2>EDUCATION</h2><p>{e(d["edu"]["name"])}, {e(d["edu"]["where"]).replace(" · ", " | ")}</p>
 <h2>LANGUAGES</h2><p>{", ".join(e(l) for l in d["langs"])}</p>
@@ -133,6 +135,9 @@ def build_docx(d):
         para(j["title"], 10.5, True, 0)
         para(f'{j["company"]} ({j["about"]}), {j["place"]} | {j["dates"]}', after=1)
         para(j["body"], after=6)
+    heading("Skills")
+    for k, v in d["skills"]:
+        para(f'{k}: {", ".join(v)}', after=1)
     heading("Certification"); para(f'{d["cert"]["name"]}, {d["cert"]["by"]} | {d["cert"]["year"]}')
     heading("Education"); para(f'{d["edu"]["name"]}, {d["edu"]["where"].replace(" · ", " | ")}')
     heading("Languages"); para(", ".join(d["langs"]))

@@ -226,6 +226,11 @@
   .job .meta{font-size:13px;color:var(--muted);margin:2px 0 8px;font-weight:500}
   .job .meta span{display:block}
   .job .tasks{margin-top:6px}
+  .sk{display:grid;gap:12px}
+  .sk-row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+  .sk-k{font-size:13px;color:var(--muted);font-weight:500;line-height:26px}
+  .sk-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+  .sk-chips li{font-size:12.5px;line-height:18px;padding:4px 11px;border-radius:999px;background:var(--chip);color:var(--ink-2)}
   .job p{font-size:14px;color:var(--ink-2)}
   .job p b{font-weight:600;color:var(--ink)}
   .initiative{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -591,6 +596,9 @@
     .profile-grid > .m-fit{order:3}
     .profile-grid > .cert{order:4}
     .exp-card{order:5}
+    .skills-card{order:5}
+    .sk-row{grid-template-columns:1fr;gap:6px}
+    .sk-k{line-height:1.4}
     .card.edu{order:6}
     .lang-card{order:7}
     .int-card{order:8}
@@ -1001,6 +1009,17 @@
               <p>Led production and delivered medical-grade products on time through our online store. Kept the focus on medical users over a larger recreational market, which earned a loyal community and a strong reputation.</p>
               <p class="tasks"><b>Main tasks:</b> product research and ideation, research collaboration with UCLA, scaling, sales support, partnership negotiations, company-wide briefings.</p>
             </article>
+          </div>
+
+          <div class="card span-2 skills-card">
+            <div class="eyebrow">Skills</div>
+            <div class="sk">
+              <div class="sk-row"><div class="sk-k">Product</div><ul class="sk-chips"><li>Product Discovery</li><li>Product Vision & Strategy</li><li>User Research</li><li>Roadmapping</li><li>Backlog Management</li><li>Feature Specification</li><li>Sprint Planning</li><li>Product Lifecycle Management</li><li>AI Product Management</li></ul></div>
+              <div class="sk-row"><div class="sk-k">Design</div><ul class="sk-chips"><li>UX/UI Design</li><li>Brand Design</li></ul></div>
+              <div class="sk-row"><div class="sk-k">Domain</div><ul class="sk-chips"><li>Regulated Products (Healthcare)</li><li>eCommerce</li><li>Production & Manufacturing</li></ul></div>
+              <div class="sk-row"><div class="sk-k">Methods</div><ul class="sk-chips"><li>Scrum</li><li>Kanban</li><li>OKRs</li><li>A/B Testing</li><li>User Interviews</li><li>Usability Testing</li><li>Jobs to Be Done</li></ul></div>
+              <div class="sk-row"><div class="sk-k">Tools</div><ul class="sk-chips"><li>Jira</li><li>Confluence</li><li>Notion</li><li>Figma</li><li>Miro</li><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Inkscape</li><li>Mixpanel</li><li>Google Analytics</li><li>SQL</li><li>Claude</li></ul></div>
+            </div>
           </div>
 
           <div class="card span-2 int-card">
