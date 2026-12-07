@@ -40,7 +40,7 @@ def extract():
     cert = pf.select_one(".cert")
     jobs = []
     for j in pf.select(".exp-card .job"):
-        meta = [m.strip() for m in text(j.select_one(".meta")).split("·")]
+        meta = [m.strip() for sp in j.select(".meta span") for m in text(sp).split("·")]
         jobs.append({
             "title": text(j.h3),
             "company": meta[0],

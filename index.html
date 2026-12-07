@@ -223,6 +223,7 @@
   .job:last-child{border-bottom:0;padding-bottom:0}
   .job h3{font-size:16px;font-weight:600}
   .job .meta{font-size:13px;color:var(--muted);margin:2px 0 8px;font-weight:500}
+  .job .meta span{display:block}
   .job p{font-size:14px;color:var(--ink-2)}
   .job p b{font-weight:600;color:var(--ink)}
   .initiative{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -981,17 +982,17 @@
             <div class="eyebrow">Experience</div>
             <article class="job">
               <h3>Product Owner & UX/UI Designer</h3>
-              <div class="meta">Innosabi · Innovation Management Software · SaaS · Munich, Germany (Hybrid) · 2023</div>
+              <div class="meta"><span>Innosabi · Innovation Management Software · SaaS</span><span>Munich, Germany (Hybrid) · 2023</span></div>
               <p>Responsible for managing product development specifications under a larger strategic scope while ensuring an exceptional user experience through intuitive and visually appealing designs. <b>Main tasks:</b> feature specification refinement, sprint planning, dynamic backlog, asset and roadmap management.</p>
             </article>
             <article class="job">
               <h3>Senior Product Manager</h3>
-              <div class="meta">Cansativa · Medical Cannabis · Marketplace & Distribution · Frankfurt, Germany (Remote) · 2021 – 2022</div>
+              <div class="meta"><span>Cansativa · Medical Cannabis · Marketplace & Distribution</span><span>Frankfurt, Germany (Remote) · 2021 – 2022</span></div>
               <p>Spearheaded product discovery and defined the strategic product vision for an end-user mobile application under extremely narrow regulatory constraints. <b>Main tasks:</b> user on-site and industry research, articulation of strategic product vision, established UX/UI direction and oversaw product lifecycle.</p>
             </article>
             <article class="job">
               <h3>Head of Product & Manufacturing</h3>
-              <div class="meta">CKSoul · Wellness & Lifestyle · eCommerce & Retail · Los Angeles, U.S. (Remote) · 2017 – 2020</div>
+              <div class="meta"><span>CKSoul · Wellness & Lifestyle · eCommerce & Retail</span><span>Los Angeles, U.S. (Remote) · 2017 – 2020</span></div>
               <p>Led the production department, ensuring the timely delivery of medical-grade, customer-centric products via an e-commerce platform. <b>Main tasks:</b> product research and ideation, academic research collaboration with UCLA, scalability tactics, sales support, partnership negotiation support and company-wide briefings.</p>
             </article>
           </div>
@@ -1885,7 +1886,7 @@
       const out=[], add=(group,view,el,title,sub,text)=>{ const e={group,view,el,title,sub,text:text||''}; out.push(e); return e; };
       const hl=document.querySelector(P+' .headline'); add('Profile','profile',hl,T(hl.querySelector('h2:not(.m-name)')),i18n.t('Headline'),T(hl.querySelector('p')));
       $(P+' .contacts li').forEach(li=>add('Profile','profile',li,T(li),i18n.t('Contact')));
-      $(P+' .job').forEach(j=>add('Experience','profile',j,T(j.querySelector('h3')),T(j.querySelector('.meta')),T(j.querySelector('p'))));
+      $(P+' .job').forEach(j=>add('Experience','profile',j,T(j.querySelector('h3')),[...j.querySelectorAll('.meta span')].map(T).join(' · '),T(j.querySelector('p'))));
       const ce=document.querySelector(P+' .cert'); add('Profile','profile',ce,i18n.t('AI Product Management'),i18n.t('Certification · Ironhack · ')+T(ce.querySelector('.y')));
       $(P+' .lang li').forEach(li=>add('Profile','profile',li,T(li.firstChild),i18n.t('Language · ')+T(li.querySelector('em'))));
       const ed=document.querySelector(P+' .edu'); add('Profile','profile',ed,T(ed.querySelector('h4')),i18n.t('Education · ')+T(ed.querySelector('.label')));
