@@ -172,7 +172,7 @@
   ["Driven by clear principles","Guiado por principios claros","Guidato da principi chiari","Von klaren Prinzipien geleitet"],
   ["Passion for serving people","Pasión por servir a las personas","Passione per il servizio alle persone","Leidenschaft für den Dienst am Menschen"],
   ["Measures success by what the user gains","Mide el éxito por lo que gana el usuario","Misura il successo da ciò che ottiene l’utente","Misst Erfolg daran, was die Nutzer gewinnen"],
-  ["Select a skill to see it on the CV. Scores are illustrative, part of the Punctum concept.","Selecciona una competencia para verla en el CV. Las puntuaciones son ilustrativas, parte del concepto Punctum.","Seleziona una competenza per vederla nel CV. I punteggi sono illustrativi, parte del concetto Punctum.","Wählen Sie eine Kompetenz, um sie im Lebenslauf zu sehen. Die Werte sind illustrativ und Teil des Punctum-Konzepts."],
+  ["Scores are illustrative.", "Las puntuaciones son ilustrativas.", "I punteggi sono illustrativi.", "Die Werte sind illustrativ."],
   ["Strategic Product Planning","Planificación estratégica de producto","Pianificazione strategica del prodotto","Strategische Produktplanung"],
   ["Team & Resource Coordination","Coordinación de equipos y recursos","Coordinamento di gruppi e risorse","Koordination von Team & Ressourcen"],
 
