@@ -225,6 +225,7 @@
   .job h3{font-size:16px;font-weight:600}
   .job .meta{font-size:13px;color:var(--muted);margin:2px 0 8px;font-weight:500}
   .job .meta span{display:block}
+  .job .tasks{margin-top:6px}
   .job p{font-size:14px;color:var(--ink-2)}
   .job p b{font-weight:600;color:var(--ink)}
   .initiative{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -985,17 +986,20 @@
             <article class="job">
               <h3>Product Owner & UX/UI Designer</h3>
               <div class="meta"><span>Innosabi · Innovation Management Software · SaaS</span><span>Munich, Germany (Hybrid) · 2023</span></div>
-              <p>Turned a larger product strategy into clear specifications and designed simple, intuitive interfaces. <b>Main tasks:</b> feature specifications, sprint planning, backlog and roadmap management, design assets.</p>
+              <p>Turned a larger product strategy into clear specifications and designed simple, intuitive interfaces.</p>
+              <p class="tasks"><b>Main tasks:</b> feature specifications, sprint planning, backlog and roadmap management, design assets.</p>
             </article>
             <article class="job">
               <h3>Senior Product Manager</h3>
               <div class="meta"><span>Cansativa · Medical Cannabis · Marketplace & Distribution</span><span>Frankfurt, Germany (Remote) · 2021 – 2022</span></div>
-              <p>Led product discovery and set the product vision for a patient mobile app under strict medical regulation. Made a tightly regulated purchase simple for patients, doctors and pharmacies. <b>Main tasks:</b> on-site user research, industry research, product vision, UX/UI direction, product lifecycle.</p>
+              <p>Led product discovery and set the product vision for a patient mobile app under strict medical regulation. Made a tightly regulated purchase simple for patients, doctors and pharmacies.</p>
+              <p class="tasks"><b>Main tasks:</b> on-site user research, industry research, product vision, UX/UI direction, product lifecycle.</p>
             </article>
             <article class="job">
               <h3>Head of Product & Manufacturing</h3>
               <div class="meta"><span>CKSoul · Wellness & Lifestyle · eCommerce & Retail</span><span>Los Angeles, U.S. (Remote) · 2017 – 2020</span></div>
-              <p>Led production and delivered medical-grade products on time through our online store. Kept the focus on medical users over a larger recreational market, which earned a loyal community and a strong reputation. <b>Main tasks:</b> product research and ideation, research collaboration with UCLA, scaling, sales support, partnership negotiations, company-wide briefings.</p>
+              <p>Led production and delivered medical-grade products on time through our online store. Kept the focus on medical users over a larger recreational market, which earned a loyal community and a strong reputation.</p>
+              <p class="tasks"><b>Main tasks:</b> product research and ideation, research collaboration with UCLA, scaling, sales support, partnership negotiations, company-wide briefings.</p>
             </article>
           </div>
 
@@ -1888,7 +1892,7 @@
       const out=[], add=(group,view,el,title,sub,text)=>{ const e={group,view,el,title,sub,text:text||''}; out.push(e); return e; };
       const hl=document.querySelector(P+' .headline'); add('Profile','profile',hl,T(hl.querySelector('h2:not(.m-name)')),i18n.t('Headline'),[...hl.querySelectorAll('p')].map(T).join(' '));
       $(P+' .contacts li').forEach(li=>add('Profile','profile',li,T(li),i18n.t('Contact')));
-      $(P+' .job').forEach(j=>add('Experience','profile',j,T(j.querySelector('h3')),[...j.querySelectorAll('.meta span')].map(T).join(' · '),T(j.querySelector('p'))));
+      $(P+' .job').forEach(j=>add('Experience','profile',j,T(j.querySelector('h3')),[...j.querySelectorAll('.meta span')].map(T).join(' · '),[...j.querySelectorAll('p')].map(T).join(' ')));
       const ce=document.querySelector(P+' .cert'); add('Profile','profile',ce,i18n.t('AI Product Management'),i18n.t('Certification · Ironhack · ')+T(ce.querySelector('.y')));
       $(P+' .lang li').forEach(li=>add('Profile','profile',li,T(li.firstChild),i18n.t('Language · ')+T(li.querySelector('em'))));
       const ed=document.querySelector(P+' .edu'); add('Profile','profile',ed,T(ed.querySelector('h4')),i18n.t('Education · ')+T(ed.querySelector('.label')));

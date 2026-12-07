@@ -47,7 +47,7 @@ def extract():
             "about": ", ".join(meta[1:-2]),
             "place": meta[-2],
             "dates": meta[-1].replace("–", "–"),
-            "body": text(j.p),
+            "body": " ".join(text(p) for p in j.select("p")),
         })
     edu = pf.select_one(".edu")
     return {
