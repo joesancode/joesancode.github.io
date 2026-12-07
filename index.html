@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joe San · Product Management & Brand Design | Punctum</title>
-<meta name="description" content="Joe San — Passionate Product Manager skilled in shaping ideas into user-centric solutions. Munich, Germany.">
-<meta property="og:title" content="Joe San · Product Management & Brand Design">
+<title>Joe San · Senior Product Manager | Punctum</title>
+<meta name="description" content="Joe San — Senior Product Manager building products that legacy tech won’t. Munich, Germany.">
+<meta property="og:title" content="Joe San · Senior Product Manager">
 <meta property="og:site_name" content="Punctum">
-<meta property="og:description" content="Passionate Product Manager skilled in shaping ideas into user-centric solutions.">
+<meta property="og:description" content="Senior Product Manager building products that legacy tech won’t.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joesancode.github.io/">
 <meta property="og:image" content="https://joesancode.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Joe San, Product Management &amp; Brand Design, on a Punctum candidate card">
+<meta property="og:image:alt" content="Joe San, Senior Product Manager, on a Punctum candidate card">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 65.5 76.0'%3E%3Cstyle%3E%40media (prefers-color-scheme:dark)%7B.s%7Bstroke:%23f2f2f7%7D.d%7Bfill:%236c6cff%7D%7D%3C/style%3E%3Cpath d='M8 68L20.75 8 M20.75 8L40 8 M40 8A17.5 17.5 0 0 1 57.5 25.5A17.5 17.5 0 0 1 40 43 M40 43L13.31 43' fill='none' class='s' stroke='%2316161d' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46.5' cy='65.5' r='9.38' class='d' fill='%235050f8'/%3E%3C/svg%3E">
 <script>
@@ -208,6 +208,7 @@
   .card.edu .eyebrow,.card.edu .label{color:var(--invert-ink);opacity:.7}
   .headline h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
   .headline p{color:var(--ink-2);font-size:14.5px}
+  .headline p + p{margin-top:8px}
   .headline .actions{display:flex;gap:10px;margin-top:18px}
   .cert{display:flex;flex-direction:column;justify-content:space-between;gap:14px;height:100%;background:linear-gradient(165deg,#4646e6,#6262fb 70%,#9a9aff);color:#fff;padding:20px 18px}
   .cert-logo{width:30px;height:auto;display:block;opacity:.95}
@@ -958,8 +959,9 @@
           </div>
 
           <div class="card headline">
-            <h2>Product Management & Brand Design</h2>
-            <p>Passionate Product Manager skilled in shaping ideas into user-centric solutions. Bridging vision, development, and innovation.</p>
+            <h2>Senior Product Manager</h2>
+            <p>Over five years building products that solve real problems. I earn loyalty through serving people and measure success by what the user gains.</p>
+            <p>I’m looking for teams ready to build what legacy tech won’t.</p>
             <div class="actions">
               <a class="pill primary" href="tel:+491739927926"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>Call</a>
               <button class="pill ghost" id="sl-btn" type="button" aria-pressed="false"><svg class="ico" style="width:16px;height:16px"><use href="#i-bookmark"/></svg><span>Short list</span></button>
@@ -1023,7 +1025,7 @@
           <div class="card score-card">
             <img class="avatar" src="assets/joe.png" alt="Portrait of Joe San" width="112" height="112">
             <h2>Joe San</h2>
-            <p class="tag">Passionate Product Manager skilled in shaping ideas into user-centric solutions.</p>
+            <p class="tag">Senior Product Manager building products that legacy tech won’t.</p>
             <div class="big-score">4.8</div>
             <div class="stars" aria-label="4.8 out of 5 stars">
               <svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>
@@ -1157,7 +1159,7 @@
               <img class="sig-img" src="assets/signature.png" alt="Joe San's signature" width="152" height="50">
               <div class="sig">
                 <img class="avatar" src="assets/joe.png" alt="" width="48" height="48">
-                <div><b>Joe San</b><span>Product Management & Brand Design</span></div>
+                <div><b>Joe San</b><span>Senior Product Manager</span></div>
               </div>
               <a class="attach" href="#profile"><i>CV</i><div>Joe_San_CV<small>Open the full profile →</small></div></a>
               <div class="actions">
@@ -1633,7 +1635,7 @@
       const it=e.target.closest('[role=menuitem]'); if(!it) return;
       setMenu(false);
       switch(it.dataset.act){
-        case 'share': (async()=>{ const data={title:'Joe San · Product Management & Brand Design', url:location.href.split('#')[0]}; try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); showToast('Link copied'); }catch(err){} })(); break;
+        case 'share': (async()=>{ const data={title:'Joe San · Senior Product Manager', url:location.href.split('#')[0]}; try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); showToast('Link copied'); }catch(err){} })(); break;
         case 'email': copy('contact.joesan@proton.me','Email copied: contact.joesan@proton.me'); break;
         case 'phone': copy('+49 173 992 7926','Phone number copied: +49 173 992 7926'); break;
         case 'hide': showToast('Hiding Joe San would leave this app with nothing to show.'); break;
@@ -1884,7 +1886,7 @@
     // Build the index fresh each time (the inbox can change)
     function index(){
       const out=[], add=(group,view,el,title,sub,text)=>{ const e={group,view,el,title,sub,text:text||''}; out.push(e); return e; };
-      const hl=document.querySelector(P+' .headline'); add('Profile','profile',hl,T(hl.querySelector('h2:not(.m-name)')),i18n.t('Headline'),T(hl.querySelector('p')));
+      const hl=document.querySelector(P+' .headline'); add('Profile','profile',hl,T(hl.querySelector('h2:not(.m-name)')),i18n.t('Headline'),[...hl.querySelectorAll('p')].map(T).join(' '));
       $(P+' .contacts li').forEach(li=>add('Profile','profile',li,T(li),i18n.t('Contact')));
       $(P+' .job').forEach(j=>add('Experience','profile',j,T(j.querySelector('h3')),[...j.querySelectorAll('.meta span')].map(T).join(' · '),T(j.querySelector('p'))));
       const ce=document.querySelector(P+' .cert'); add('Profile','profile',ce,i18n.t('AI Product Management'),i18n.t('Certification · Ironhack · ')+T(ce.querySelector('.y')));
@@ -2066,7 +2068,7 @@
 
   // ----- Share / forward -----
   document.querySelectorAll('.share').forEach(b=>b.addEventListener('click', async ()=>{
-    const data={title:'Joe San · Product Management & Brand Design', url:location.href.split('#')[0]};
+    const data={title:'Joe San · Senior Product Manager', url:location.href.split('#')[0]};
     try{
       if(navigator.share){ await navigator.share(data); return; }
       await navigator.clipboard.writeText(data.url);

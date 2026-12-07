@@ -54,7 +54,7 @@ def extract():
         "name": text(idc.h2),
         "title": text(head.h2),
         "contacts": contacts,
-        "summary": text(head.p),
+        "summary": " ".join(text(p) for p in head.select("p")),
         "cert": {"name": text(cert.strong), "by": cert.img.get("alt", ""), "year": text(cert.select_one(".y"))},
         "jobs": jobs,
         "edu": {"name": text(edu.h4), "where": text(edu.select_one(".label"))},

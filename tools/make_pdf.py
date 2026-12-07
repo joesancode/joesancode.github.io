@@ -48,7 +48,7 @@ async def main():
         for view in VIEWS:
             for pg in PdfReader(io.BytesIO(await render(page, view))).pages:
                 writer.add_page(pg)
-        writer.add_metadata({"/Title": "Joe San · Product Management & Brand Design",
+        writer.add_metadata({"/Title": "Joe San · Senior Product Manager",
                              "/Author": "Joe San"})
         with open(OUT, "wb") as f:
             writer.write(f)
