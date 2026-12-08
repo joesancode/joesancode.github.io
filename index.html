@@ -133,7 +133,10 @@
   .icon-btn:hover{background:var(--bg)}
   .content{flex:1;overflow:auto;background:var(--bg)}
 
-  .panel{border-left:1px solid var(--line);overflow:auto;padding:28px 26px 32px;background:var(--surface)}
+  .panel{border-left:1px solid var(--line);overflow:auto;padding:28px 26px 32px;background:var(--surface);display:flex;flex-direction:column}
+  .panel > *{flex:none}
+  .panel .panel-foot{margin-top:auto;padding-top:28px}
+  .panel-foot[hidden]{display:none}
   .panel h3{font-size:16px;font-weight:600;text-align:center;margin:30px 0 18px}
   .panel .illu{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
 
@@ -272,7 +275,6 @@
   .sk-go:hover{background:var(--chip)}
   .sk-go[aria-pressed="true"]{background:var(--accent-soft)}
   .sk-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .fit-note{margin-top:22px}
   .cv-hl{animation:cvhl 2.6s ease;border-radius:4px}
   @keyframes cvhl{0%,55%{background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
   .skills b{display:block;font-size:13.5px;font-weight:600}
@@ -1260,7 +1262,6 @@
           <li><svg class="ico"><use href="#i-heart"/></svg>Passion for serving people</li>
           <li><svg class="ico"><use href="#i-chart"/></svg>Measures success by what the user gains</li>
         </ul>
-        <p class="ref-note fit-note">Scores are illustrative.</p>
       </div>
     </div>
 
@@ -1295,7 +1296,6 @@
           <li><button type="button" class="radar" data-co="asirium" aria-expanded="false" aria-controls="rp-asirium"><span class="lg" style="color:#3b7ddd"><svg class="ico" style="width:18px;height:18px"><use href="#i-chart"/></svg></span><span class="rd"><b>Asirium</b><span>Private Identification Services</span><small>Scheduled candidate 1 day ago</small></span></button></li>
           <li><button type="button" class="radar" data-co="innosync" aria-expanded="false" aria-controls="rp-innosync"><span class="lg"><img src="assets/logo-innosync.png" alt=""></span><span class="rd"><b>Innosync</b><span>Innovation Management Software</span><small>Viewed candidate 2 weeks ago</small></span></button></li>
         </ul>
-        <p class="ref-note fit-note">Companies are illustrative.</p>
       </div>
     </div>
 
@@ -1326,6 +1326,9 @@
       </div>
     </div>
 
+    <!-- Fine print: disclosures for what the panel shows, at the very bottom (one per view) -->
+    <p class="ref-note panel-foot" data-for="profile">Scores are illustrative.</p>
+    <p class="ref-note panel-foot" data-for="references" hidden>Companies are illustrative.</p>
   </aside>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -2095,7 +2098,7 @@
     let v=location.hash.replace('#','');
     if(!views.includes(v)) v='profile';
     document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active', el.id==='view-'+v));
-    document.querySelectorAll('.panel-inner').forEach(el=>el.hidden = el.dataset.for!==v);
+    document.querySelectorAll('.panel-inner,.panel-foot').forEach(el=>el.hidden = el.dataset.for!==v);
     document.querySelectorAll('.nav-btn[data-view]').forEach(el=>{
       if(el.dataset.view===v) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
     });
