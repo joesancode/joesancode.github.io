@@ -176,6 +176,7 @@
   ["Driven by clear principles","Guiado por principios claros","Guidato da principi chiari","Von klaren Prinzipien geleitet"],
   ["Passion for serving people","Pasión por servir a las personas","Passione per il servizio alle persone","Leidenschaft für den Dienst am Menschen"],
   ["Measures success by what the user gains","Mide el éxito por lo que gana el usuario","Misura il successo da ciò che ottiene l’utente","Misst Erfolg daran, was die Nutzer gewinnen"],
+  ["Companies are illustrative.", "Las empresas son ilustrativas.", "Le aziende sono illustrative.", "Die Unternehmen sind illustrativ."],
   ["Scores are illustrative.", "Las puntuaciones son ilustrativas.", "I punteggi sono illustrativi.", "Die Werte sind illustrativ."],
   ["Strategic Product Planning","Planificación estratégica de producto","Pianificazione strategica del prodotto","Strategische Produktplanung"],
   ["Team & Resource Coordination","Coordinación de equipos y recursos","Coordinamento di gruppi e risorse","Koordination von Team & Ressourcen"],
