@@ -21,7 +21,7 @@ PRINT_CSS = """
   .app,.main,.content,.panel,.content.inbox-mode,#view-inbox.active,.inbox,
   .content.inbox-mode .inbox,.mail-list,.reader{height:auto!important;max-height:none!important;overflow:visible!important}
   .app{min-height:0!important}
-  .toast,.search-pop,.menu,.notifs,.settings,.panel-notes,.q-key,#search-btn,.rec-tools,.radar-pop,.m-fab,.sh-id{display:none!important}
+  .toast,.search-pop,.menu,.notifs,.settings,.panel-notes,.q-key,#search-btn,.rec-tools,.rp-body,.m-fab,.sh-id{display:none!important}
   *{animation:none!important;transition:none!important}
   .recs blockquote.clamp{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
   .rec-more{display:none!important}

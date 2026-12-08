@@ -345,7 +345,7 @@
   .stack{position:relative;width:36px;display:flex;flex-direction:column;border-radius:3px;overflow:visible;margin-top:22px}
   .stack i{display:block}
   .stack .top{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink);font-weight:600;white-space:nowrap}
-  .stack .marker{position:absolute;left:-5px;right:-5px;height:2px;background:var(--rk-mark);top:9px}
+  .stack .marker{position:absolute;left:-5px;right:-5px;height:2px;background:var(--rk-mark);top:calc(4% - 1px)}
   .legend{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:22px}
   .legend li{display:grid;grid-template-columns:14px auto;column-gap:10px;align-items:center}
   .legend li span{width:13px;height:13px;border-radius:50%}
@@ -354,26 +354,22 @@
   .total{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
   .radars{list-style:none;display:flex;flex-direction:column;gap:18px}
   .radar-wrap{position:relative}
-  .radars .radar{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font-family:inherit;color:inherit;padding:8px;margin:-8px;width:calc(100% + 16px);border-radius:12px;transition:background .15s}
-  .radars .radar:hover,.radars .radar[aria-expanded="true"]{background:var(--bg)}
-  .radar-pop{position:absolute;left:-8px;right:-8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--pop-shadow);padding:16px;z-index:20;animation:fade .15s ease}
-  .radar-pop[hidden]{display:none}
-  .radar-pop .rp-head{display:flex;gap:12px;align-items:center}
-  .radar-pop .lg{width:36px;height:36px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:var(--chip);flex:none}
-  .radar-pop .lg img{width:100%;height:100%;object-fit:cover}
-  .radar-pop h4{font-size:15px;font-weight:600}
-  .radar-pop .rp-head small{display:block;font-size:12.5px;color:var(--muted)}
-  .radar-pop .eyebrow{margin:14px 0 8px}
+  .radars li{border-radius:12px;margin:-8px;padding:8px;transition:background .15s}
+  .radars li:hover,.radars li.open{background:var(--bg)}
+  .radars .radar{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font-family:inherit;color:inherit;background:none;padding:0}
+  /* Scouting Radars: the row expands in place (two-way) to show the pipeline and actions */
+  .rp-body{overflow:hidden}
+  .rp-body[hidden]{display:none}
+  .rp-in{padding:12px 0 2px 42px}
+  .rp-body .eyebrow{margin:0 0 8px}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-  .steps li{height:4px;border-radius:4px;background:var(--line)}
+  .steps li{height:4px;border-radius:4px;background:var(--line);margin:0;padding:0}
   .steps li.done{background:var(--ink-2)}
   .steps li.now{background:var(--ink)}
-  .radar-pop .stage{font-size:13px;margin-top:8px}
-  .radar-pop .stage b{font-weight:600}
-  .radar-pop .stage span{color:var(--muted)}
-  .radar-pop .rp-actions{display:flex;gap:8px;margin-top:14px}
-  .radar-pop .rp-actions button{flex:1;white-space:nowrap;font-family:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:10px;background:var(--chip);color:var(--ink)}
-  .radar-pop .rp-actions button.primary{background:var(--invert-bg);color:var(--invert-ink)}
+  .rp-body .stage{font-size:12.5px;margin-top:7px;color:var(--muted)}
+  .rp-body .rp-actions{display:flex;gap:8px;margin-top:12px}
+  .rp-body .rp-actions button{flex:1;white-space:nowrap;font-family:inherit;font-size:13px;font-weight:500;padding:7px 10px;border-radius:10px;background:var(--chip);color:var(--ink)}
+  .rp-body .rp-actions button.primary{background:var(--invert-bg);color:var(--invert-ink)}
   .radars .lg{width:30px;height:30px;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:var(--chip);flex:none}
   .radars .lg img{width:100%;height:100%;object-fit:cover}
   .radars b{display:block;font-size:14px;font-weight:600}
@@ -804,7 +800,7 @@
   html[data-theme="dark"] body{background:var(--surface)}
   html[data-theme="dark"] .match-tag{background:#2c2c38}
   html[data-theme="dark"] .stat strong .up{color:#4ade80}
-  html[data-theme="dark"] .radars .lg,html[data-theme="dark"] .radar-pop .lg{background:#f3f3f8}
+  html[data-theme="dark"] .radars .lg{background:#f3f3f8}
 </style>
 </head>
 <body>
@@ -1268,14 +1264,14 @@
             <i style="flex:25;background:var(--rk-2)"></i>
             <i style="flex:32;background:var(--rk-3)"></i>
             <i style="flex:18;background:var(--rk-4)"></i>
-            <i style="flex:15;background:var(--rk-5);border-radius:0 0 3px 3px"></i>
+            <i style="flex:16;background:var(--rk-5);border-radius:0 0 3px 3px"></i>
           </div>
           <ul class="legend">
-            <li><span style="background:var(--rk-1)"></span><b>9%</b><small>5.0 – 4.5</small></li>
-            <li><span style="background:var(--rk-2)"></span><b>25%</b><small>4.5 – 4.0</small></li>
-            <li><span style="background:var(--rk-3)"></span><b>32%</b><small>4.0 – 3.5</small></li>
-            <li><span style="background:var(--rk-4)"></span><b>18%</b><small>3.5 – 3.0</small></li>
-            <li><span style="background:var(--rk-5)"></span><b>15%</b><small>3.0 – 0.0</small></li>
+            <li><span style="background:var(--rk-1)"></span><b>9%</b><small>4.5 – 5.0</small></li>
+            <li><span style="background:var(--rk-2)"></span><b>25%</b><small>4.0 – 4.4</small></li>
+            <li><span style="background:var(--rk-3)"></span><b>32%</b><small>3.5 – 3.9</small></li>
+            <li><span style="background:var(--rk-4)"></span><b>18%</b><small>3.0 – 3.4</small></li>
+            <li><span style="background:var(--rk-5)"></span><b>16%</b><small>Under 3.0</small></li>
           </ul>
         </div>
         <p class="total">Total of 381 applicants</p>
@@ -1283,11 +1279,10 @@
       <div class="radar-wrap">
         <h3>Scouting Radars</h3>
         <ul class="radars">
-          <li><button type="button" class="radar" data-co="waveform" aria-expanded="false" aria-controls="radar-pop"><span class="lg"><img src="assets/logo-waveform.png" alt=""></span><span class="rd"><b>Waveform</b><span>Scouting Management Software</span><small>Interviewed candidate 1 week ago</small></span></button></li>
-          <li><button type="button" class="radar" data-co="asirium" aria-expanded="false" aria-controls="radar-pop"><span class="lg" style="color:#3b7ddd"><svg class="ico" style="width:18px;height:18px"><use href="#i-chart"/></svg></span><span class="rd"><b>Asirium</b><span>Blockchain Identification Services</span><small>Scheduled candidate 1 day ago</small></span></button></li>
-          <li><button type="button" class="radar" data-co="innosync" aria-expanded="false" aria-controls="radar-pop"><span class="lg"><img src="assets/logo-innosync.png" alt=""></span><span class="rd"><b>Innosync</b><span>Innovation Management Software</span><small>Viewed candidate 2 weeks ago</small></span></button></li>
+          <li><button type="button" class="radar" data-co="waveform" aria-expanded="false" aria-controls="rp-waveform"><span class="lg"><img src="assets/logo-waveform.png" alt=""></span><span class="rd"><b>Waveform</b><span>Scouting Management Software</span><small>Interviewed candidate 1 week ago</small></span></button></li>
+          <li><button type="button" class="radar" data-co="asirium" aria-expanded="false" aria-controls="rp-asirium"><span class="lg" style="color:#3b7ddd"><svg class="ico" style="width:18px;height:18px"><use href="#i-chart"/></svg></span><span class="rd"><b>Asirium</b><span>Private Identification Services</span><small>Scheduled candidate 1 day ago</small></span></button></li>
+          <li><button type="button" class="radar" data-co="innosync" aria-expanded="false" aria-controls="rp-innosync"><span class="lg"><img src="assets/logo-innosync.png" alt=""></span><span class="rd"><b>Innosync</b><span>Innovation Management Software</span><small>Viewed candidate 2 weeks ago</small></span></button></li>
         </ul>
-        <div class="radar-pop" id="radar-pop" role="dialog" hidden></div>
       </div>
     </div>
 
@@ -1879,39 +1874,53 @@
   // ----- References: Scouting Radars company cards -----
   window.radars={
     waveform:{name:'Waveform',what:'Scouting Management Software',stage:2,ago:'1 week ago'},
-    asirium:{name:'Asirium',what:'Blockchain Identification Services',stage:1,ago:'1 day ago'},
+    asirium:{name:'Asirium',what:'Private Identification Services',stage:1,ago:'1 day ago'},
     innosync:{name:'Innosync',what:'Innovation Management Software',stage:0,ago:'2 weeks ago'}
   };
   i18n.data(window.radars);
   (function(){
-    const list=document.querySelector('.radars'), pop=document.getElementById('radar-pop');
+    const list=document.querySelector('.radars'), calm=window.matchMedia('(prefers-reduced-motion: reduce)');
     const steps=['Viewed','Scheduled','Interviewed','Offer'];
     let openBtn=null;
-    function close(){ if(!openBtn) return; openBtn.setAttribute('aria-expanded','false'); pop.hidden=true; openBtn=null; }
+    // one expandable body per row, built once
+    list.querySelectorAll('button.radar').forEach(b=>{
+      const d=radars[b.dataset.co], body=document.createElement('div');
+      body.className='rp-body'; body.id='rp-'+b.dataset.co; body.hidden=true; body.setAttribute('role','region'); body.setAttribute('aria-label',d.name);
+      body.innerHTML=`<div class="rp-in"><div class="eyebrow">Their pipeline</div><ol class="steps" aria-hidden="true">${steps.map((t,i)=>`<li class="${i<d.stage?'done':i===d.stage?'now':''}"></li>`).join('')}</ol>`
+        +`<p class="stage">Next: ${steps[d.stage+1]}</p>`
+        +`<div class="rp-actions"><button type="button" class="primary" data-act="beat">Beat them to it</button><button type="button" data-act="hide">Hide</button></div></div>`;
+      b.after(body);
+    });
+    const bodyOf=b=>b.nextElementSibling;
+    function slide(body,open){
+      body.getAnimations().forEach(a=>a.cancel());
+      if(open) body.hidden=false;
+      const h=body.scrollHeight;
+      if(calm.matches){ body.hidden=!open; return; }
+      const an=body.animate(open?[{height:'0px',opacity:0},{height:h+'px',opacity:1}]:[{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'});
+      if(!open) an.onfinish=()=>{ body.hidden=true; };
+      else an.onfinish=()=>body.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+    function close(){ if(!openBtn) return; const b=openBtn; openBtn=null; b.setAttribute('aria-expanded','false'); b.parentElement.classList.remove('open'); slide(bodyOf(b),false); }
     function show(b){
       if(openBtn===b) return close();
       close();
-      const d=radars[b.dataset.co];
-      pop.innerHTML=`<div class="rp-head">${b.querySelector('.lg').outerHTML}<div><h4>${d.name}</h4><small>${d.what}</small></div></div>`
-        +`<div class="eyebrow">Their pipeline</div><ol class="steps" aria-hidden="true">${steps.map((t,i)=>`<li class="${i<d.stage?'done':i===d.stage?'now':''}"></li>`).join('')}</ol>`
-        +`<p class="stage"><b>${steps[d.stage]}</b> ${d.ago} <span>· Next: ${steps[d.stage+1]}</span></p>`
-        +`<div class="rp-actions"><button type="button" class="primary" data-act="beat">Beat them to it</button><button type="button" data-act="hide">Hide</button></div>`;
-      pop.setAttribute('aria-label',d.name);
-      pop.style.top=(b.parentElement.offsetTop+b.parentElement.offsetHeight+10)+'px';
-      pop.hidden=false; b.setAttribute('aria-expanded','true'); openBtn=b;
-      requestAnimationFrame(()=>pop.scrollIntoView({block:'nearest',behavior:'smooth'}));
+      openBtn=b; b.setAttribute('aria-expanded','true'); b.parentElement.classList.add('open'); slide(bodyOf(b),true);
     }
-    list.addEventListener('click',e=>{ const b=e.target.closest('button.radar'); if(b){ e.stopPropagation(); show(b); } });
-    pop.addEventListener('click',async e=>{
-      const a=e.target.closest('[data-act]'); if(!a||!openBtn) return;
-      const d=radars[openBtn.dataset.co];
-      if(a.dataset.act==='beat'){
-        try{ await navigator.clipboard.writeText('contact.joesan@proton.me'); showToast(`Beat ${d.name} to it. Joe’s email is copied.`,'Email him',()=>{ location.href='mailto:contact.joesan@proton.me'; }); }
-        catch(err){ showToast(`Beat ${d.name} to it: contact.joesan@proton.me`); }
-      } else showToast(`Hiding ${d.name} won’t make them stop scouting Joe.`);
-      close();
+    list.addEventListener('click',async e=>{
+      const a=e.target.closest('[data-act]');
+      if(a){
+        e.stopPropagation(); if(!openBtn) return;
+        const d=radars[openBtn.dataset.co];
+        if(a.dataset.act==='beat'){
+          try{ await navigator.clipboard.writeText('contact.joesan@proton.me'); showToast(`Beat ${d.name} to it. Joe’s email is copied.`,'Email him',()=>{ location.href='mailto:contact.joesan@proton.me'; }); }
+          catch(err){ showToast(`Beat ${d.name} to it: contact.joesan@proton.me`); }
+        } else showToast(`Hiding ${d.name} won’t make them stop scouting Joe.`);
+        const b=openBtn; close(); b.focus(); return;
+      }
+      const b=e.target.closest('button.radar'); if(b){ e.stopPropagation(); show(b); }
     });
-    document.addEventListener('click',e=>{ if(openBtn&&!pop.contains(e.target)) close(); });
+    document.addEventListener('click',e=>{ if(openBtn&&!openBtn.parentElement.contains(e.target)) close(); });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&openBtn){ const b=openBtn; close(); b.focus(); } });
     window.addEventListener('hashchange',close);
     window.openRadar=key=>{ const b=list.querySelector(`[data-co="${key}"]`); if(b&&openBtn!==b) show(b); };
