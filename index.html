@@ -334,6 +334,12 @@
   .rec-meta .score svg{width:15px;height:15px;fill:#ffb648}
   .rec-meta .rel{font-size:12px;background:var(--chip);color:var(--ink-2);padding:3px 10px;border-radius:999px;font-weight:500}
   blockquote{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+  /* long recommendations: fixed preview height, rest expandable (two-way) */
+  .recs blockquote.clamp{overflow:hidden;max-height:calc(4 * 1.6em);transition:max-height .35s cubic-bezier(.2,.7,.2,1);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .recs blockquote.clamp.open{-webkit-mask-image:none;mask-image:none}
+  .rec-more{grid-column:1/-1;justify-self:start;font-family:inherit;font-size:13px;font-weight:500;color:var(--accent);background:none;padding:6px 0 0;margin-top:2px}
+  .rec-more:hover{text-decoration:underline}
+  .rec-more[hidden]{display:none}
 
   .ranking{display:flex;align-items:stretch;justify-content:center;gap:28px}
   .stack{position:relative;width:36px;display:flex;flex-direction:column;border-radius:3px;overflow:visible;margin-top:22px}
@@ -1048,7 +1054,7 @@
       <!-- ========== REFERENCES ========== -->
       <section class="view" id="view-references" data-title="References" aria-label="References">
         <div class="section-head">
-          <h2>Performance</h2>
+          <h2>References</h2>
           <div class="sh-id" aria-hidden="true"><img src="assets/joe.png" alt="" width="32" height="32"><b>Joe San</b></div>
         </div>
         <div class="ref-grid">
@@ -1072,7 +1078,7 @@
 
           <div>
             <div class="stats">
-              <div class="card stat"><div class="label">Recommended by</div><strong>95%</strong><small>of previous employers</small></div>
+              <div class="card stat"><div class="label">Recommended by</div><strong>5/5</strong><small>references</small></div>
               <div class="card stat"><div class="label">Review Rate</div><strong><span class="up">+</span> 4.67%</strong><small>year-on-year</small></div>
               <div class="card stat"><div class="label">In the top</div><strong>4%</strong><small>of 381 applicants</small></div>
             </div>
@@ -1083,9 +1089,10 @@
                 <div class="rec-tools">
                   <div class="rec-chips" role="group" aria-label="Filter by relationship"></div>
                   <div class="sort-wrap">
-                    <button class="rec-sort" id="rec-sort" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rec-sort-menu">Newest<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+                    <button class="rec-sort" id="rec-sort" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rec-sort-menu">Most relevant<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
                     <div class="menu" id="rec-sort-menu" role="menu" aria-label="Sort recommendations" hidden>
-                      <button type="button" role="menuitemradio" aria-checked="true" data-sort="new">Newest first</button>
+                      <button type="button" role="menuitemradio" aria-checked="true" data-sort="relevant">Most relevant</button>
+                      <button type="button" role="menuitemradio" aria-checked="false" data-sort="new">Newest first</button>
                       <button type="button" role="menuitemradio" aria-checked="false" data-sort="old">Oldest first</button>
                       <button type="button" role="menuitemradio" aria-checked="false" data-sort="rating">Highest rated</button>
                     </div>
@@ -1102,7 +1109,7 @@
                 <div class="rec-meta"><span class="score"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>4.8</span><span class="rel">Colleague</span></div>
                 <blockquote>“Joe's exceptional commitment to organizational excellence was demonstrated through his meticulous adherence to company processes and his clear communication of complex procedures. His unwavering professionalism, even in challenging situations, was instrumental to our team's success, making him a valuable asset to any organization.”</blockquote>
               </article>
-              <article class="card" data-rel="Direct Manager" data-date="2022-11-15" data-rating="4.6">
+              <article class="card" data-rel="Direct Manager" data-rank="1" data-date="2022-11-15" data-rating="4.6">
                 <div class="rec-head">
                   <img class="avatar" src="assets/ref-scheliga.png" alt="" width="52" height="52">
                   <div><h3>Mario Scheliga</h3><div class="role">Chief Technology Officer &amp; Director of Product</div><div class="co">Cansativa · Medical Cannabis Distribution</div></div>
@@ -1129,7 +1136,7 @@
                 <div class="rec-meta"><span class="score"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>4.7</span><span class="rel">Partner</span></div>
                 <blockquote>“Joe was phenomenal to work with in the tumultuous hemp industry. His high level of professionalism and dedication to service has always made all of our projects go smoothly. Whether everything in the project was going right, or whether we would run into continuous roadblocks, he's always led with his heart and stepped forward with kindness and forward-based thinking. This has always made him a pleasure to work with. I recommend Joe to any company who values quality work. Joe will put his heart and soul into it.”</blockquote>
               </article>
-              <article class="card" data-rel="Direct Manager" data-date="2021-12-11" data-rating="4.9">
+              <article class="card" data-rel="Direct Manager" data-rank="2" data-date="2021-12-11" data-rating="4.9">
                 <div class="rec-head">
                   <img class="avatar" src="assets/ref-berklee.png" alt="" width="52" height="52">
                   <div><h3>Ken Berklee</h3><div class="role">Chief Executive Officer &amp; Strategic Business Advisor</div><div class="co">Tuatara Capital &amp; CKSoul · Venture Capital, Private Equity &amp; Medical Cannabis</div></div>
@@ -1813,8 +1820,8 @@
     const box=document.querySelector('#view-references .recs'), chips=box.querySelector('.rec-chips');
     const btn=document.getElementById('rec-sort'), menu=document.getElementById('rec-sort-menu');
     const cards=()=>[...box.querySelectorAll('article')];
-    const labels={new:'Newest',old:'Oldest',rating:'Highest rated'};
-    let rel='All', sort='new';
+    const labels={relevant:'Most relevant',new:'Newest',old:'Oldest',rating:'Highest rated'};
+    let rel='All', sort='relevant';
     const counts={All:cards().length}; cards().forEach(c=>counts[c.dataset.rel]=(counts[c.dataset.rel]||0)+1);
     // phones show a short month + year next to the name
     box.querySelectorAll('.rec-head time').forEach(t=>{ const sh=document.createElement('span'); sh.className='t-short'; sh.textContent=i18n.fmt.monthShort(new Date(t.dateTime+'T12:00')); const lg=document.createElement('span'); lg.className='t-long'; lg.append(...t.childNodes); t.append(lg,sh); });
@@ -1822,6 +1829,7 @@
     function apply(){
       const list=cards().sort((a,b)=>{
         if(sort==='rating'){ const d=(+b.dataset.rating||0)-(+a.dataset.rating||0); if(d) return d; }
+        if(sort==='relevant'){ const d=(+a.dataset.rank||99)-(+b.dataset.rank||99); if(d) return d; }
         return sort==='old'? a.dataset.date.localeCompare(b.dataset.date) : b.dataset.date.localeCompare(a.dataset.date);
       });
       list.forEach(c=>{ const show=rel==='All'||c.dataset.rel===rel; if(show&&c.hidden){ c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); } c.hidden=!show; box.appendChild(c); });
@@ -1845,7 +1853,26 @@
     });
     menu.addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; sort=b.dataset.sort; setMenu(false); apply(); btn.focus(); });
     // let search reveal a card hidden by the filter
-    window.recs={reveal(card){ if(card&&card.hidden){ rel='All'; apply(); } }};
+    // long quotes: 4-line preview + Read more / Show less (only where the text overflows)
+    const LINES=4;
+    box.querySelectorAll('article blockquote').forEach(q=>{
+      q.classList.add('clamp'); q.id=q.id||'rq-'+Math.random().toString(36).slice(2,8);
+      const more=document.createElement('button'); more.type='button'; more.className='rec-more'; more.setAttribute('aria-controls',q.id); more.setAttribute('aria-expanded','false'); more.textContent=i18n.t('Read more');
+      q.after(more);
+      const cap=()=>parseFloat(getComputedStyle(q).lineHeight)*LINES;
+      const fit=()=>{ if(q.classList.contains('open')) return; more.hidden=q.scrollHeight<=cap()+2; q.style.webkitMaskImage=q.style.maskImage=more.hidden?'none':''; };
+      more.addEventListener('click',()=>{
+        const open=!q.classList.contains('open');
+        q.style.maxHeight=(open?cap():q.scrollHeight)+'px'; void q.offsetHeight;
+        q.classList.toggle('open',open); q.style.maxHeight=(open?q.scrollHeight:cap())+'px';
+        more.textContent=i18n.t(open?'Show less':'Read more'); more.setAttribute('aria-expanded',String(open));
+        if(!open && q.getBoundingClientRect().top<0) q.closest('article').scrollIntoView({block:'nearest',behavior:'smooth'});
+      });
+      q.addEventListener('transitionend',e=>{ if(e.propertyName==='max-height') q.style.maxHeight=q.classList.contains('open')?'none':''; });
+      if('ResizeObserver' in window) new ResizeObserver(fit).observe(q); else addEventListener('resize',fit);
+      fit();
+    });
+    window.recs={reveal(card){ if(card&&card.hidden){ rel='All'; apply(); } const q=card&&card.querySelector('blockquote.clamp:not(.open)'), m=q&&q.nextElementSibling; if(m&&!m.hidden) m.click(); }};
     apply();
   })();
 
