@@ -221,6 +221,7 @@
   ["Senior Full-Stack Software Developer","Desarrollador de software sénior de pila completa","Sviluppatore software esperto (full-stack)","Erfahrener Softwareentwickler für Gesamtsysteme"],
   ["Innosabi · Innovation Management Software","Innosabi · Software de gestión de la innovación","Innosabi · Software per la gestione dell’innovazione","Innosabi · Software für Innovationsmanagement"],
   ["Chief Technology Officer & Director of Product","Director de tecnología y director de producto","Direttore tecnico e direttore di prodotto","Technischer Direktor & Produktdirektor"],
+  ["CKSoul · Medical Cannabis","CKSoul · Cannabis medicinal","CKSoul · Cannabis terapeutica","CKSoul · Medizinalcannabis"],
   ["Cansativa · Medical Cannabis Distribution","Cansativa · Distribución de cannabis medicinal","Cansativa · Distribuzione di cannabis terapeutica","Cansativa · Vertrieb von Medizinalcannabis"],
   ["Chief Strategist","Estratega jefa","Stratega capo","Chefstrategin"],
   ["VP of Sales & Marketing","Vicepresidenta de ventas y mercadotecnia","Vicepresidente vendite e mercatologia","Vizepräsidentin Vertrieb & Vermarktung"],
