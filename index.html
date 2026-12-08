@@ -812,6 +812,22 @@
   html[data-theme="dark"] .match-tag{background:#2c2c38}
   html[data-theme="dark"] .stat strong .up{color:#4ade80}
   html[data-theme="dark"] .radars .lg{background:#f3f3f8}
+  /* ---------- Touch: 44px tap targets ----------
+     Fingers, not mice (phones and touch tablets); desktop is untouched.
+     Small controls keep their look and get an invisible 44px hit area (::before);
+     contact rows and filter chips grow a little. */
+  @media (pointer:coarse){
+    .icon-btn,.pill,.cb,.rec-chips button,.rec-sort,.rec-more,.cal span:not(.out){position:relative}
+    .icon-btn::before,.pill::before,.cb::before,.m-logo::before,.rec-chips button::before,.rec-sort::before,.rec-more::before,.cal span:not(.out)::before{
+      content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+    .contacts{gap:0}
+    .contacts li a,.contacts li span.row{min-height:44px}
+    .rec-chips{padding-block:4px;margin-block:-4px}
+    .rec-chips button,.rec-sort{padding-block:9px}
+    .rec-more{padding-bottom:6px}
+    .cal{gap:8px 2px}
+    .cal span{width:36px;height:36px}
+  }
 </style>
 </head>
 <body>
