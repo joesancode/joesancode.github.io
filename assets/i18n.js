@@ -32,6 +32,8 @@
   ["Auto","Automático","Automatico","Automatisch"],
   ["Language","Idioma","Lingua","Sprache"],
   ["Download CV","Descargar CV","Scarica il CV","Lebenslauf herunterladen"],
+  ["Plain CV","CV sencillo","CV semplice","Schlichter Lebenslauf"],
+  ["ATS-friendly","Compatible con ATS","Compatibile con ATS","ATS-freundlich"],
   ["Download CV as PDF","Descargar el CV en PDF","Scarica il CV in PDF","Lebenslauf als PDF herunterladen"],
   ["Search","Buscar","Cerca","Suchen"],
   ["Search Joe San’s CV","Buscar en el CV de Joe San","Cerca nel CV di Joe San","Joe Sans Lebenslauf durchsuchen"],

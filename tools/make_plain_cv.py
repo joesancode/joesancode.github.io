@@ -1,9 +1,11 @@
 """Build the plain, ATS-friendly CV from index.html.
 
 Reads the Profile content (name, contacts, summary, certification, experience,
-education, languages, interests) straight from the site, so the plain CV can
+education, languages) straight from the site, so the plain CV can
 never drift from it. Leaves out everything that belongs to the Punctum app:
-buttons, Fit Score, ratings, jokes, photo, branding.
+buttons, Fit Score, ratings, jokes, photo, branding, Instagram and
+Interests (on the site only). Languages sit in the Skills block and Education
+shares a section with Certification, which keeps it to one page.
 
 Writes assets/Joe_San_CV_plain.pdf (one A4 page, real text, one column) and
 assets/Joe_San_CV_plain.docx. Usage: python tools/make_plain_cv.py [--html out.html]
@@ -59,7 +61,6 @@ def extract():
         "jobs": jobs,
         "edu": {"name": text(edu.h4), "where": text(edu.select_one(".label"))},
         "langs": [f'{li.contents[0].strip()} ({text(li.em)})' for li in pf.select(".lang li")],
-        "interests": [text(b) for b in pf.select(".interest")],
         "skills": [(text(r.select_one(".sk-k")), [text(li) for li in r.select(".sk-chips li")]) for r in pf.select(".skills-card .sk-row")],
         "soft": [text(b) for b in s.select('.panel-inner[data-for="profile"] .skills b')],
     }
@@ -82,6 +83,10 @@ ul.plain{list-style:none}
 """
 
 
+def skill_rows(d):
+    return d["skills"] + [("Soft Skills", d["soft"]), ("Languages", d["langs"])]
+
+
 def build_html(d):
     e = html.escape
     jobs = "".join(
@@ -95,11 +100,9 @@ def build_html(d):
 <div class="contact">{" | ".join(e(c) for c in d["contacts"])}</div>
 <h2>SUMMARY</h2><p>{e(d["summary"])}</p>
 <h2>EXPERIENCE</h2>{jobs}
-<h2>SKILLS</h2>{"".join(f'<p><b>{e(k)}:</b> {", ".join(e(t) for t in v)}</p>' for k, v in d["skills"] + [("Soft Skills", d["soft"])])}
-<h2>CERTIFICATION</h2><p>{e(d["cert"]["name"])}, {e(d["cert"]["by"])} | {e(d["cert"]["year"])}</p>
-<h2>EDUCATION</h2><p>{e(d["edu"]["name"])}, {e(d["edu"]["where"]).replace(" · ", " | ")}</p>
-<h2>LANGUAGES</h2><p>{", ".join(e(l) for l in d["langs"])}</p>
-<h2>INTERESTS</h2><p>{", ".join(e(i) for i in d["interests"])}</p>
+<h2>SKILLS</h2>{"".join(f'<p><b>{e(k)}:</b> {", ".join(e(t) for t in v)}</p>' for k, v in skill_rows(d))}
+<h2>EDUCATION &amp; CERTIFICATION</h2><p>{e(d["cert"]["name"])}, {e(d["cert"]["by"])} | {e(d["cert"]["year"])}</p>
+<p>{e(d["edu"]["name"])}, {e(d["edu"]["where"]).replace(" · ", " | ")}</p>
 </body></html>"""
 
 
@@ -137,12 +140,10 @@ def build_docx(d):
         para(f'{j["company"]} ({j["about"]}), {j["place"]} | {j["dates"]}', after=1)
         para(j["body"], after=6)
     heading("Skills")
-    for k, v in d["skills"] + [("Soft Skills", d["soft"])]:
+    for k, v in skill_rows(d):
         para(f'{k}: {", ".join(v)}', after=1)
-    heading("Certification"); para(f'{d["cert"]["name"]}, {d["cert"]["by"]} | {d["cert"]["year"]}')
-    heading("Education"); para(f'{d["edu"]["name"]}, {d["edu"]["where"].replace(" · ", " | ")}')
-    heading("Languages"); para(", ".join(d["langs"]))
-    heading("Interests"); para(", ".join(d["interests"]))
+    heading("Education & Certification"); para(f'{d["cert"]["name"]}, {d["cert"]["by"]} | {d["cert"]["year"]}', after=1)
+    para(f'{d["edu"]["name"]}, {d["edu"]["where"].replace(" · ", " | ")}')
     doc.core_properties.title = f'{d["name"]} – CV'
     doc.core_properties.author = d["name"]
     doc.save(OUT_DOCX)

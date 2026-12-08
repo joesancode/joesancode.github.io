@@ -708,6 +708,14 @@
   .set-dl:hover{filter:brightness(1.08)}
   .set-dl small{margin-left:auto;font-size:11px;opacity:.8}
   .set-dl .ico{width:18px;height:18px}
+  /* Plain (ATS) CV row: under Download CV in the profile menu and in Settings */
+  .plain-row{display:flex;align-items:center;gap:6px}
+  .plain-row .pl-t{display:flex;flex-direction:column;margin-right:auto;font-size:13px;color:var(--ink);line-height:1.3}
+  .plain-row .pl-t small{margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .plain-row a,.menu .plain-row a{width:auto;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink-2);font-size:11.5px;font-weight:600;letter-spacing:.02em;transition:background .15s,color .15s}
+  .plain-row a:hover,.plain-row a:focus-visible,.menu .plain-row a:hover,.menu .plain-row a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:0}
+  .menu .plain-row{padding:2px 12px 8px 42px}
+  .set-plain{margin-top:8px;padding:4px 12px}
 
   /* ---------- Appointments pipeline ---------- */
   .cal span{position:relative;cursor:pointer;border:0;font:inherit}
@@ -894,6 +902,7 @@
           <button type="button" role="radio" data-lang="de"><b>DE</b>Deutsch<svg class="ico tick"><use href="#i-check"/></svg></button>
         </div>
         <a class="set-dl" href="assets/Joe_San_CV.pdf" download><svg class="ico"><use href="#i-download"/></svg>Download CV <small>PDF</small></a>
+        <div class="plain-row set-plain"><span class="pl-t">Plain CV<small>ATS-friendly</small></span><a href="assets/Joe_San_CV_plain.pdf" download>PDF</a><a href="assets/Joe_San_CV_plain.docx" download>DOCX</a></div>
       </div>
     </div>
   </aside>
@@ -934,6 +943,7 @@
             <button class="icon-btn" id="pf-more" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="pf-menu" type="button"><svg class="ico"><use href="#i-dots"/></svg></button>
             <div class="menu" id="pf-menu" role="menu" aria-label="Profile actions" hidden>
               <a role="menuitem" href="assets/Joe_San_CV.pdf" download><svg class="ico"><use href="#i-download"/></svg>Download CV<small>PDF</small></a>
+              <div class="plain-row" role="none"><span class="pl-t">Plain CV<small>ATS-friendly</small></span><a role="menuitem" href="assets/Joe_San_CV_plain.pdf" download>PDF</a><a role="menuitem" href="assets/Joe_San_CV_plain.docx" download>DOCX</a></div>
               <button role="menuitem" type="button" data-act="share"><svg class="ico"><use href="#i-share"/></svg>Share profile</button>
               <button role="menuitem" type="button" data-act="email"><svg class="ico"><use href="#i-copy"/></svg>Copy email</button>
               <button role="menuitem" type="button" data-act="phone"><svg class="ico"><use href="#i-phone"/></svg>Copy phone number</button>
