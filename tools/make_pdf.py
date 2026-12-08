@@ -1,6 +1,7 @@
 """Build assets/Joe_San_CV.pdf from the site itself, so the download always matches.
 
-One page per view (Profile, References, Cover letter), light theme, at desktop width.
+One page per view (Profile, References, Cover letter), at desktop width,
+in the light theme (Joe_San_CV.pdf) and the dark theme (Joe_San_CV_dark.pdf).
 Run from the repo root:  python3 tools/make_pdf.py
 Needs: pip install playwright pypdf  &&  python3 -m playwright install chromium
 """
@@ -10,6 +11,7 @@ from pypdf import PdfReader, PdfWriter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "Joe_San_CV.pdf"
+OUT_DARK = ROOT / "assets" / "Joe_San_CV_dark.pdf"
 WIDTH = 1440
 VIEWS = ["profile", "references", "inbox"]
 
@@ -28,9 +30,9 @@ PRINT_CSS = """
 """
 
 
-async def render(page, view):
+async def render(page, view, theme):
     await page.goto((ROOT / "index.html").as_uri() + "#" + view)
-    await page.evaluate("document.documentElement.setAttribute('data-theme','light')")
+    await page.evaluate("document.documentElement.setAttribute('data-theme','" + theme + "')")
     await page.add_style_tag(content=PRINT_CSS)
     await page.evaluate("document.fonts.ready")
     await page.wait_for_timeout(300)
@@ -46,16 +48,18 @@ async def main():
                                         reduced_motion="reduce")
         page = await ctx.new_page()
         await page.emulate_media(media="screen", reduced_motion="reduce")
-        writer = PdfWriter()
-        for view in VIEWS:
-            for pg in PdfReader(io.BytesIO(await render(page, view))).pages:
-                writer.add_page(pg)
-        writer.add_metadata({"/Title": "Joe San · Senior Product Manager",
-                             "/Author": "Joe San"})
-        with open(OUT, "wb") as f:
-            writer.write(f)
+        for theme, out in (("light", OUT), ("dark", OUT_DARK)):
+            writer = PdfWriter()
+            for view in VIEWS:
+                for pg in PdfReader(io.BytesIO(await render(page, view, theme))).pages:
+                    writer.add_page(pg)
+            writer.add_metadata({"/Title": "Joe San · Senior Product Manager",
+                                 "/Author": "Joe San"})
+            with open(out, "wb") as f:
+                writer.write(f)
         await browser.close()
-    print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
+    for out in (OUT, OUT_DARK):
+        print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

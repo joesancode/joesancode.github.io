@@ -33,6 +33,8 @@
   ["Language","Idioma","Lingua","Sprache"],
   ["Download CV","Descargar CV","Scarica il CV","Lebenslauf herunterladen"],
   ["Plain CV","CV sencillo","CV semplice","Schlichter Lebenslauf"],
+  ["Styled PDF","PDF con diseño","PDF con grafica","Gestaltetes PDF"],
+  ["or","o","o","oder"],
   ["ATS-friendly","Compatible con ATS","Compatibile con ATS","ATS-freundlich"],
   ["Download CV as PDF","Descargar el CV en PDF","Scarica il CV in PDF","Lebenslauf als PDF herunterladen"],
   ["Search","Buscar","Cerca","Suchen"],

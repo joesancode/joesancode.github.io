@@ -1,6 +1,6 @@
 name: Rebuild CV PDF
 
-# Whenever the site changes, regenerate assets/Joe_San_CV.pdf and the plain
+# Whenever the site changes, regenerate assets/Joe_San_CV.pdf (+ _dark) and the plain
 # ATS CV (assets/Joe_San_CV_plain.pdf + .docx) from it, so downloads always
 # match what visitors see.
 on:
@@ -12,6 +12,7 @@ on:
       - tools/make_pdf.py
       - tools/make_plain_cv.py
       - '!assets/Joe_San_CV.pdf'
+      - '!assets/Joe_San_CV_dark.pdf'
       - '!assets/Joe_San_CV_plain.*'
   workflow_dispatch:
 
@@ -42,10 +43,10 @@ jobs:
           python tools/make_plain_cv.py
       - name: Commit if changed
         run: |
-          git add -N assets/Joe_San_CV_plain.pdf assets/Joe_San_CV_plain.docx
-          if git diff --quiet -- assets/Joe_San_CV.pdf assets/Joe_San_CV_plain.pdf assets/Joe_San_CV_plain.docx; then echo "CVs unchanged"; exit 0; fi
+          git add -N assets/Joe_San_CV_dark.pdf assets/Joe_San_CV_plain.pdf assets/Joe_San_CV_plain.docx
+          if git diff --quiet -- assets/Joe_San_CV.pdf assets/Joe_San_CV_dark.pdf assets/Joe_San_CV_plain.pdf assets/Joe_San_CV_plain.docx; then echo "CVs unchanged"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets/Joe_San_CV.pdf assets/Joe_San_CV_plain.pdf assets/Joe_San_CV_plain.docx
+          git add assets/Joe_San_CV.pdf assets/Joe_San_CV_dark.pdf assets/Joe_San_CV_plain.pdf assets/Joe_San_CV_plain.docx
           git commit -m "Rebuild CV PDF from site"
           git push
